@@ -127,6 +127,7 @@ The metric to threshold first for each adapter, and the harness notes, are in
 | `cpp_google` | C++ | Google Benchmark |
 | `dart_benchmark_harness` | Dart | benchmark_harness |
 | `go_bench` | Go | `go test -bench` |
+| `haskell_tasty_bench` | Haskell | tasty-bench `--csv` (BMF version 1 only) |
 | `java_jmh` | Java | JMH |
 | `js_benchmark` | JavaScript | Benchmark.js |
 | `js_deno` | JavaScript | `deno bench --json` (BMF version 1 only) |

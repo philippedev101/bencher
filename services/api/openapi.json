@@ -12504,6 +12504,7 @@
           "kotlin_kotlinx",
           "php_phpbench",
           "haskell_criterion",
+          "haskell_tasty_bench",
           "web_lighthouse",
           "shell_time",
           "shell_time_gnu",

@@ -1,0 +1,7 @@
+Bencher übernimmt den vollständigen Namen mit Gruppen, etwa `All.reverse`. Die CSV-Datei enthält standardmäßig die CPU-Zeit oder mit `--time-mode wall` die verstrichene Zeit. Sie gibt die Zeitquelle nicht an.
+
+Bencher rechnet `Mean (ps)` für `mean` in Nanosekunden um und halbiert `2*Stdev (ps)` vor der Umrechnung für `std_dev` in Nanosekunden.
+
+Mit `+RTS -T` liest Bencher auch die pro Iteration im Mittel zugewiesenen und vom Garbage Collector kopierten Bytes. `Peak Memory` entfällt, da dieser Spitzenwert für den gesamten Prozess gilt.
+
+Dieser Adapter liest nur Ergebnisse der BMF-Version 1.

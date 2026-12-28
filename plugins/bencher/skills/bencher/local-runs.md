@@ -41,6 +41,7 @@ for a harness that reports only rates (see [thresholds.md](./thresholds.md)).
 | `cpp_google` | C++ | Google Benchmark | `median` with repetitions, else `mean` |
 | `dart_benchmark_harness` | Dart | benchmark_harness | `mean` |
 | `go_bench` | Go | `go test -bench` | `median` with `-count`, else `mean` |
+| `haskell_tasty_bench` | Haskell | tasty-bench `--csv` (version 1 only) | `mean` |
 | `java_jmh` | Java | JMH | `median` |
 | `js_benchmark` | JavaScript | Benchmark.js | `mean` |
 | `js_deno` | JavaScript | `deno bench --json` (version 1 only) | `mean` |

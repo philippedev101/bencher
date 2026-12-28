@@ -598,7 +598,7 @@ const FIO_JSON: &str =
 /// name read as another adapter.
 #[tokio::test]
 async fn report_version_1_only_adapters_refuse_version_0() {
-    const ADAPTERS: [(&str, &str); 10] = [
+    const ADAPTERS: [(&str, &str); 11] = [
         ("storage_fio", FIO_JSON),
         ("network_iperf3", IPERF3_JSON),
         ("cpp_nanobench", NANOBENCH_TABLE),
@@ -608,6 +608,7 @@ async fn report_version_1_only_adapters_refuse_version_0() {
         ("kotlin_kotlinx", KOTLINX),
         ("php_phpbench", PHPBENCH),
         ("haskell_criterion", HASKELL_CRITERION),
+        ("haskell_tasty_bench", HASKELL_TASTY_BENCH),
         ("web_lighthouse", LIGHTHOUSE),
     ];
     let server = TestServer::new().await;
@@ -715,6 +716,10 @@ const PHPBENCH: &str = include_str!("../../../bencher_adapter/tool_output/php/ph
 /// A `bench` run of one command, which only a version 1 leaf reads.
 const HASKELL_CRITERION: &str =
     include_str!("../../../bencher_adapter/tool_output/haskell/criterion/bench_single.json");
+
+/// A tasty-bench CSV report with RTS statistics.
+const HASKELL_TASTY_BENCH: &str =
+    include_str!("../../../bencher_adapter/tool_output/haskell/tasty_bench/rts.csv");
 
 /// A Lighthouse Result, which only a version 1 leaf reads.
 const LIGHTHOUSE: &str =

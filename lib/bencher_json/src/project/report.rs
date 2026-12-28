@@ -667,6 +667,7 @@ const SWIFT_BENCHMARK_TEXT_INT: i32 = 1912;
 const KOTLIN_KOTLINX_INT: i32 = 171;
 const PHP_PHPBENCH_INT: i32 = 181;
 const HASKELL_CRITERION_INT: i32 = 201;
+const HASKELL_TASTY_BENCH_INT: i32 = 202;
 const WEB_LIGHTHOUSE_INT: i32 = 161;
 const SHELL_TIME_INT: i32 = 104;
 const SHELL_TIME_GNU_INT: i32 = 1041;
@@ -774,6 +775,7 @@ pub enum Adapter {
     KotlinKotlinx = KOTLIN_KOTLINX_INT,
     PhpPhpbench = PHP_PHPBENCH_INT,
     HaskellCriterion = HASKELL_CRITERION_INT,
+    HaskellTastyBench = HASKELL_TASTY_BENCH_INT,
     WebLighthouse = WEB_LIGHTHOUSE_INT,
     ShellTime = SHELL_TIME_INT,
     ShellTimeGnu = SHELL_TIME_GNU_INT,
@@ -877,6 +879,7 @@ impl Adapter {
             | Self::KotlinKotlinx
             | Self::PhpPhpbench
             | Self::HaskellCriterion
+            | Self::HaskellTastyBench
             | Self::WebLighthouse
             | Self::ShellTime
             | Self::ShellTimeGnu
@@ -1001,6 +1004,7 @@ impl fmt::Display for Adapter {
             Self::KotlinKotlinx => write!(f, "kotlin_kotlinx"),
             Self::PhpPhpbench => write!(f, "php_phpbench"),
             Self::HaskellCriterion => write!(f, "haskell_criterion"),
+            Self::HaskellTastyBench => write!(f, "haskell_tasty_bench"),
             Self::WebLighthouse => write!(f, "web_lighthouse"),
             Self::ShellTime => write!(f, "shell_time"),
             Self::ShellTimeGnu => write!(f, "shell_time_gnu"),
@@ -1016,20 +1020,20 @@ mod adapter {
         CPP_CATCH2_XML_INT, CPP_GOOGLE_INT, CPP_INT, CPP_NANOBENCH_INT, CPP_NANOBENCH_JSON_INT,
         CPP_NANOBENCH_TEXT_INT, DART_BENCHMARK_HARNESS_INT, DART_INT, GO_BENCH_INT,
         GO_BENCH_JSON_INT, GO_BENCH_TEXT_INT, GO_INT, GRPC_GHZ_INT, GRPC_GHZ_JSON_INT,
-        GRPC_GHZ_TEXT_INT, HASKELL_CRITERION_INT, HTTP_ARTILLERY_INT, HTTP_AUTOCANNON_INT,
-        HTTP_BOMBARDIER_INT, HTTP_FORTIO_INT, HTTP_GATLING_INT, HTTP_HEY_INT, HTTP_JMETER_INT,
-        HTTP_K6_INT, HTTP_K6_JSON_INT, HTTP_K6_JSON_SUMMARY_INT, HTTP_LOCUST_CSV_INT,
-        HTTP_LOCUST_INT, HTTP_LOCUST_JSON_INT, HTTP_OHA_INT, HTTP_OHA_JSON_INT, HTTP_OHA_TEXT_INT,
-        HTTP_VEGETA_INT, HTTP_VEGETA_JSON_INT, HTTP_VEGETA_TEXT_INT, HTTP_WRK_INT, JAVA_INT,
-        JAVA_JMH_INT, JS_BENCHMARK_INT, JS_DENO_INT, JS_INT, JS_MITATA_INT, JS_REASSURE_INT,
-        JS_TIME_INT, JS_TINYBENCH_INT, JS_VITEST_INT, JS_VITEST_V1_INT, JS_VITEST_V5_INT, JSON_INT,
-        JSON_V0_INT, JSON_V1_INT, KOTLIN_KOTLINX_INT, MAGIC_INT, NETWORK_IPERF3_INT,
-        PHP_PHPBENCH_INT, PYTHON_ASV_INT, PYTHON_ASV_JSON_INT, PYTHON_ASV_TEXT_INT, PYTHON_INT,
-        PYTHON_PYPERF_INT, PYTHON_PYTEST_INT, RUBY_BENCHMARK_INT, RUBY_BENCHMARK_IPS_INT, RUBY_INT,
-        RUST_BENCH_INT, RUST_BENCH_JSON_INT, RUST_BENCH_TEXT_INT, RUST_CRITERION_INT,
-        RUST_CRITERION_JSON_INT, RUST_CRITERION_TEXT_INT, RUST_DIVAN_INT, RUST_GUNGRAUN_INT,
-        RUST_GUNGRAUN_JSON_INT, RUST_GUNGRAUN_STDOUT_INT, RUST_IAI_INT, RUST_INT,
-        SHELL_HYPERFINE_INT, SHELL_HYPERFINE_V1_INT, SHELL_HYPERFINE_V2_INT, SHELL_INT,
+        GRPC_GHZ_TEXT_INT, HASKELL_CRITERION_INT, HASKELL_TASTY_BENCH_INT, HTTP_ARTILLERY_INT,
+        HTTP_AUTOCANNON_INT, HTTP_BOMBARDIER_INT, HTTP_FORTIO_INT, HTTP_GATLING_INT, HTTP_HEY_INT,
+        HTTP_JMETER_INT, HTTP_K6_INT, HTTP_K6_JSON_INT, HTTP_K6_JSON_SUMMARY_INT,
+        HTTP_LOCUST_CSV_INT, HTTP_LOCUST_INT, HTTP_LOCUST_JSON_INT, HTTP_OHA_INT,
+        HTTP_OHA_JSON_INT, HTTP_OHA_TEXT_INT, HTTP_VEGETA_INT, HTTP_VEGETA_JSON_INT,
+        HTTP_VEGETA_TEXT_INT, HTTP_WRK_INT, JAVA_INT, JAVA_JMH_INT, JS_BENCHMARK_INT, JS_DENO_INT,
+        JS_INT, JS_MITATA_INT, JS_REASSURE_INT, JS_TIME_INT, JS_TINYBENCH_INT, JS_VITEST_INT,
+        JS_VITEST_V1_INT, JS_VITEST_V5_INT, JSON_INT, JSON_V0_INT, JSON_V1_INT, KOTLIN_KOTLINX_INT,
+        MAGIC_INT, NETWORK_IPERF3_INT, PHP_PHPBENCH_INT, PYTHON_ASV_INT, PYTHON_ASV_JSON_INT,
+        PYTHON_ASV_TEXT_INT, PYTHON_INT, PYTHON_PYPERF_INT, PYTHON_PYTEST_INT, RUBY_BENCHMARK_INT,
+        RUBY_BENCHMARK_IPS_INT, RUBY_INT, RUST_BENCH_INT, RUST_BENCH_JSON_INT, RUST_BENCH_TEXT_INT,
+        RUST_CRITERION_INT, RUST_CRITERION_JSON_INT, RUST_CRITERION_TEXT_INT, RUST_DIVAN_INT,
+        RUST_GUNGRAUN_INT, RUST_GUNGRAUN_JSON_INT, RUST_GUNGRAUN_STDOUT_INT, RUST_IAI_INT,
+        RUST_INT, SHELL_HYPERFINE_INT, SHELL_HYPERFINE_V1_INT, SHELL_HYPERFINE_V2_INT, SHELL_INT,
         SHELL_TIME_GNU_INT, SHELL_TIME_INT, SHELL_TIME_POSIX_INT, STORAGE_FIO_INT,
         STORAGE_FIO_JSON_INT, STORAGE_FIO_TEXT_INT, SWIFT_BENCHMARK_INFLUX_INT,
         SWIFT_BENCHMARK_INT, SWIFT_BENCHMARK_TEXT_INT, WEB_LIGHTHOUSE_INT,
@@ -1141,6 +1145,7 @@ mod adapter {
                 Self::KotlinKotlinx => KOTLIN_KOTLINX_INT.to_sql(out),
                 Self::PhpPhpbench => PHP_PHPBENCH_INT.to_sql(out),
                 Self::HaskellCriterion => HASKELL_CRITERION_INT.to_sql(out),
+                Self::HaskellTastyBench => HASKELL_TASTY_BENCH_INT.to_sql(out),
                 Self::WebLighthouse => WEB_LIGHTHOUSE_INT.to_sql(out),
                 Self::ShellTime => SHELL_TIME_INT.to_sql(out),
                 Self::ShellTimeGnu => SHELL_TIME_GNU_INT.to_sql(out),
@@ -1246,6 +1251,7 @@ mod adapter {
                 KOTLIN_KOTLINX_INT => Ok(Self::KotlinKotlinx),
                 PHP_PHPBENCH_INT => Ok(Self::PhpPhpbench),
                 HASKELL_CRITERION_INT => Ok(Self::HaskellCriterion),
+                HASKELL_TASTY_BENCH_INT => Ok(Self::HaskellTastyBench),
                 WEB_LIGHTHOUSE_INT => Ok(Self::WebLighthouse),
                 SHELL_TIME_INT => Ok(Self::ShellTime),
                 SHELL_TIME_GNU_INT => Ok(Self::ShellTimeGnu),
@@ -1938,7 +1944,7 @@ mod tests {
         }
     }
 
-    const ADAPTERS: [Adapter; 94] = [
+    const ADAPTERS: [Adapter; 95] = [
         Adapter::Magic,
         Adapter::Json,
         Adapter::JsonV0,
@@ -2029,6 +2035,7 @@ mod tests {
         Adapter::KotlinKotlinx,
         Adapter::PhpPhpbench,
         Adapter::HaskellCriterion,
+        Adapter::HaskellTastyBench,
         Adapter::WebLighthouse,
         Adapter::ShellTime,
         Adapter::ShellTimeGnu,
@@ -2128,6 +2135,7 @@ mod tests {
             | Adapter::KotlinKotlinx
             | Adapter::PhpPhpbench
             | Adapter::HaskellCriterion
+            | Adapter::HaskellTastyBench
             | Adapter::WebLighthouse
             | Adapter::ShellTime
             | Adapter::ShellTimeGnu

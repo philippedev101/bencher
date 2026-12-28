@@ -1330,6 +1330,7 @@ export enum Adapter {
 	KotlinKotlinx = "kotlin_kotlinx",
 	PhpPhpbench = "php_phpbench",
 	HaskellCriterion = "haskell_criterion",
+	HaskellTastyBench = "haskell_tasty_bench",
 	WebLighthouse = "web_lighthouse",
 	ShellTime = "shell_time",
 	ShellTimeGnu = "shell_time_gnu",

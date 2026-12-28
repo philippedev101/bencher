@@ -16,7 +16,7 @@ use crate::{
             grpc::{
                 ghz::AdapterGrpcGhz, ghz_json::AdapterGrpcGhzJson, ghz_text::AdapterGrpcGhzText,
             },
-            haskell::criterion::AdapterHaskellCriterion,
+            haskell::{criterion::AdapterHaskellCriterion, tasty_bench::AdapterHaskellTastyBench},
             http::{
                 artillery::AdapterHttpArtillery, autocannon::AdapterHttpAutocannon,
                 bombardier::AdapterHttpBombardier, fortio::AdapterHttpFortio,
@@ -83,6 +83,7 @@ use crate::{
 
 pub mod c_sharp;
 pub mod cpp;
+mod csv;
 pub mod dart;
 mod finite;
 #[cfg(test)]
@@ -203,6 +204,7 @@ pub(crate) fn convert(adapter: Adapter, input: &str, settings: Settings) -> Opti
         Adapter::SwiftBenchmarkInflux => AdapterSwiftBenchmarkInflux::parse(input, settings),
         Adapter::SwiftBenchmarkText => AdapterSwiftBenchmarkText::parse(input, settings),
         Adapter::HaskellCriterion => AdapterHaskellCriterion::parse(input, settings),
+        Adapter::HaskellTastyBench => AdapterHaskellTastyBench::parse(input, settings),
         Adapter::WebLighthouse => AdapterWebLighthouse::parse(input, settings),
         Adapter::ShellTime => AdapterShellTime::parse(input, settings),
         Adapter::ShellTimeGnu => AdapterShellTimeGnu::parse(input, settings),
@@ -308,6 +310,7 @@ mod test_bmf_v1 {
         for (suffix, leaf) in [
             ("http/wrk/fast.txt", Adapter::HttpWrk),
             ("haskell/criterion/bench.json", Adapter::HaskellCriterion),
+            ("haskell/tasty_bench/basic.csv", Adapter::HaskellTastyBench),
         ] {
             let input = read(&Path::new("./tool_output").join(suffix));
             let expected = leaf

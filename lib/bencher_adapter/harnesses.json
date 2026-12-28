@@ -633,6 +633,54 @@
     }
   },
   {
+    "name": "tasty-bench",
+    "adapter": "haskell_tasty_bench",
+    "formats": [],
+    "family": "haskell",
+    "family_name": "Haskell",
+    "language": "Haskell",
+    "flag": null,
+    "bmf_versions": [
+      1
+    ],
+    "sample": "lib/bencher_adapter/tool_output/haskell/tasty_bench/basic.csv",
+    "user_defined_measures": false,
+    "measures": [
+      {
+        "slug": "allocated",
+        "name": "Allocated",
+        "units": "bytes (B)",
+        "better": "lower",
+        "metrics": [
+          "mean"
+        ]
+      },
+      {
+        "slug": "gc-copied",
+        "name": "GC Copied",
+        "units": "bytes (B)",
+        "better": "lower",
+        "metrics": [
+          "mean"
+        ]
+      },
+      {
+        "slug": "latency",
+        "name": "Latency",
+        "units": "nanoseconds (ns)",
+        "better": "lower",
+        "metrics": [
+          "mean",
+          "std_dev"
+        ]
+      }
+    ],
+    "threshold": {
+      "measure": "latency",
+      "metric": "mean"
+    }
+  },
+  {
     "name": "JMH",
     "adapter": "java_jmh",
     "formats": [],

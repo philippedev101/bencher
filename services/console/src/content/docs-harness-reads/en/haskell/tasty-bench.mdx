@@ -1,0 +1,7 @@
+Bencher keeps the full name, including groups, such as `All.reverse`. The CSV records CPU time by default or wall time with `--time-mode wall`. It does not identify the clock.
+
+Bencher converts `Mean (ps)` to `mean` in nanoseconds and halves `2*Stdev (ps)` before converting it to `std_dev` in nanoseconds.
+
+With `+RTS -T`, Bencher also reads the mean bytes allocated and copied by the garbage collector per iteration. It omits `Peak Memory` because that peak covers the whole process.
+
+This adapter reads results at BMF version 1 only.

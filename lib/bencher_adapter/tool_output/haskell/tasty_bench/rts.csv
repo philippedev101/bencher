@@ -1,0 +1,6 @@
+Name,Mean (ps),2*Stdev (ps),Allocated,Copied,Peak Memory
+All.reverse,2389718,973696,24001,68,6291456
+"All.lists.map.one, two",191287,64782,2080,0,6291456
+"All.lists.map.say ""λ""",713299,194378,6360,0,6291456
+"All.two
+lines",45045,26472,16,0,6291456

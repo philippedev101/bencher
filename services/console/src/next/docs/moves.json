@@ -114,6 +114,7 @@
 	"/docs/harnesses/nanobench/": "/docs/harnesses/cpp/nanobench/",
 	"/docs/harnesses/benchmark-harness/": "/docs/harnesses/dart/benchmark-harness/",
 	"/docs/harnesses/go-test-bench/": "/docs/harnesses/go/go-test-bench/",
+	"/docs/harnesses/tasty-bench/": "/docs/harnesses/haskell/tasty-bench/",
 	"/docs/harnesses/jmh/": "/docs/harnesses/java/jmh/",
 	"/docs/harnesses/benchmark-js/": "/docs/harnesses/js/benchmark-js/",
 	"/docs/harnesses/console-time/": "/docs/harnesses/js/console-time/",

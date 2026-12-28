@@ -10,7 +10,7 @@ use crate::{
             dart::benchmark_harness::AdapterDartBenchmarkHarnessV1,
             go::bench::AdapterGoBenchV1,
             grpc::ghz::AdapterGrpcGhz,
-            haskell::criterion::AdapterHaskellCriterion,
+            haskell::{criterion::AdapterHaskellCriterion, tasty_bench::AdapterHaskellTastyBench},
             http::{
                 artillery::AdapterHttpArtillery, autocannon::AdapterHttpAutocannon,
                 bombardier::AdapterHttpBombardier, fortio::AdapterHttpFortio,
@@ -45,7 +45,8 @@ use crate::{
     results::adapter_results::AdapterResults,
 };
 
-/// The version 1 `magic`: BMF, then each harness in the version 0 `magic`'s order, each through
+/// Version 1 `magic` checks for tasty-bench's exact CSV headers first. Otherwise, it tries
+/// BMF, then each harness in the version 0 `magic`'s order, each through
 /// its structured format before its text, and Divan before criterion, since criterion's text leaf
 /// also claims a run that prints both and drops Divan's tree, then each HTTP load tool, then ghz,
 /// then each other harness of a domain, then each harness added after them. wrk comes before
@@ -54,6 +55,11 @@ pub struct AdapterMagicV1;
 
 impl Adaptable for AdapterMagicV1 {
     fn parse(input: &str, settings: Settings) -> Option<AdapterResults> {
+        // A quoted benchmark name can contain entire lines that look like console.time
+        // or other text output. Even a broken row must not turn its name into measurements.
+        if AdapterHaskellTastyBench::split_header(input).is_some() {
+            return AdapterHaskellTastyBench::parse(input, settings);
+        }
         AdapterJsonV1::parse(input, settings)
             .or_else(|| AdapterCSharpDotNetV1::parse(input, settings))
             .or_else(|| AdapterCppCatch2V1::parse(input, settings))
@@ -132,7 +138,7 @@ mod test_magic_v1 {
 
     const FIXTURES: &str = "./tool_output";
 
-    const LEAVES: [Adapter; 64] = [
+    const LEAVES: [Adapter; 65] = [
         Adapter::JsonV1,
         Adapter::CSharpDotNet,
         Adapter::CppCatch2Xml,
@@ -194,6 +200,7 @@ mod test_magic_v1 {
         Adapter::KotlinKotlinx,
         Adapter::PhpPhpbench,
         Adapter::HaskellCriterion,
+        Adapter::HaskellTastyBench,
         Adapter::WebLighthouse,
         Adapter::ShellTimeGnu,
         Adapter::ShellTimePosix,
@@ -870,7 +877,7 @@ mod test_magic_v1 {
     }
 
     /// The directories whose fixtures one leaf owns by directory alone, whatever the name.
-    const DIRECTORY_OWNERS: [(&str, Adapter); 29] = [
+    const DIRECTORY_OWNERS: [(&str, Adapter); 30] = [
         ("c_sharp/dot_net", Adapter::CSharpDotNet),
         ("cpp/google", Adapter::CppGoogle),
         ("dart/benchmark_harness", Adapter::DartBenchmarkHarness),
@@ -883,6 +890,7 @@ mod test_magic_v1 {
         ("http/gatling", Adapter::HttpGatling),
         ("http/hey", Adapter::HttpHey),
         ("haskell/criterion", Adapter::HaskellCriterion),
+        ("haskell/tasty_bench", Adapter::HaskellTastyBench),
         ("java/jmh", Adapter::JavaJmh),
         ("js/benchmark", Adapter::JsBenchmark),
         ("js/deno", Adapter::JsDeno),

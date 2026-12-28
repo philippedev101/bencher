@@ -545,6 +545,7 @@ fn adapter_docs(adapter: Adapter) -> (&'static str, Option<&'static str>) {
         Adapter::KotlinKotlinx => ("Kotlin kotlinx-benchmark", Some("kotlin/kotlinx-benchmark")),
         Adapter::PhpPhpbench => ("PHP PHPBench", Some("php/phpbench")),
         Adapter::HaskellCriterion => ("Haskell criterion", Some("haskell/criterion")),
+        Adapter::HaskellTastyBench => ("Haskell tasty-bench", Some("haskell/tasty-bench")),
         Adapter::WebLighthouse => ("Web Lighthouse", Some("web/lighthouse")),
         Adapter::ShellTime | Adapter::ShellTimeGnu | Adapter::ShellTimePosix => {
             ("Shell time", Some("shell/time"))
