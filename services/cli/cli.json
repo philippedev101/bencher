@@ -357,6 +357,10 @@
                 "help": "🟪 Haskell criterion"
               },
               {
+                "name": "haskell_tasty_bench",
+                "help": "🟪 Haskell tasty-bench"
+              },
+              {
                 "name": "java_jmh",
                 "help": "☕️ Java JMH"
               },
@@ -4055,6 +4059,10 @@
                   {
                     "name": "haskell_criterion",
                     "help": "🟪 Haskell criterion"
+                  },
+                  {
+                    "name": "haskell_tasty_bench",
+                    "help": "🟪 Haskell tasty-bench"
                   },
                   {
                     "name": "java_jmh",

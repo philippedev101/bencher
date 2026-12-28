@@ -73,6 +73,7 @@ export const ADAPTERS: readonly AdapterName[] = [
 	"http_locust_csv",
 	"http_locust_json",
 	"haskell_criterion",
+	"haskell_tasty_bench",
 	"java_jmh",
 	"js_benchmark",
 	"js_deno",

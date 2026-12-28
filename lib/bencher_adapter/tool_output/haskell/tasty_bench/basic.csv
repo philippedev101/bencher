@@ -1,0 +1,6 @@
+Name,Mean (ps),2*Stdev (ps)
+All.reverse,2421029,837610
+"All.lists.map.one, two",177647,92954
+"All.lists.map.say ""λ""",527476,251768
+"All.two
+lines",39440,21230

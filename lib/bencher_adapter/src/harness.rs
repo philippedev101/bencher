@@ -321,6 +321,15 @@ pub const HARNESSES: &[Harness] = &[
         "mean"
     ),
     harness!(
+        Haskell,
+        "tasty-bench",
+        HaskellTastyBench,
+        [],
+        "haskell/tasty_bench/basic.csv",
+        "latency",
+        "mean"
+    ),
+    harness!(
         Java,
         "JMH",
         JavaJmh,

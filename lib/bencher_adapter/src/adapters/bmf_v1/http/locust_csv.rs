@@ -5,6 +5,7 @@ use bencher_json::project::report::Adapter;
 use crate::{
     Adaptable, Settings,
     adapters::bmf_v1::{
+        csv,
         http::locust::{Entry, nanos},
         leaf::LeafResults,
         percentile::percentile_name,
@@ -175,13 +176,7 @@ fn records(input: &str) -> Option<Vec<Vec<Cow<'_, str>>>> {
     while !rest.is_empty() {
         let mut fields = Vec::new();
         loop {
-            let (field, after) = if let Some(quoted) = rest.strip_prefix('"') {
-                quoted_field(quoted)?
-            } else {
-                let end = rest.find([',', '"', '\r', '\n']).unwrap_or(rest.len());
-                let (field, after) = rest.split_at_checked(end)?;
-                (Cow::Borrowed(field), after)
-            };
+            let (field, after) = csv::field(rest)?;
             fields.push(field);
             if let Some(after) = after.strip_prefix(',') {
                 rest = after;
@@ -201,23 +196,6 @@ fn records(input: &str) -> Option<Vec<Vec<Cow<'_, str>>>> {
 /// What ends a record before another. Locust opens the file in text mode without `newline=""`
 /// (`stats.py:1115-1116` at 2.47.0), so on Windows each `\r\n` is written as `\r\r\n`.
 const RECORD_ENDS: [&str; 3] = ["\r\r\n", "\r\n", "\n"];
-
-/// A field after its opening quote, each doubled quote one quote, and the input after its
-/// closing quote.
-fn quoted_field(input: &str) -> Option<(Cow<'_, str>, &str)> {
-    let mut field = String::new();
-    let mut rest = input;
-    loop {
-        let (text, after) = rest.split_once('"')?;
-        field.push_str(text);
-        if let Some(after) = after.strip_prefix('"') {
-            field.push('"');
-            rest = after;
-        } else {
-            return Some((Cow::Owned(field), after));
-        }
-    }
-}
 
 #[cfg(test)]
 mod test_http_locust_csv {

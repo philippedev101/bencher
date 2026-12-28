@@ -108,8 +108,8 @@ pub(crate) fn v0_parser(adapter: Adapter) -> Option<V0Parser> {
         // The version 0 tree reads no structured Rust, Catch2, or Go output, no Vitest 5 report,
         // no asv results file, no benchmark-ips export, no Divan, tinybench, Deno, mitata, fio,
         // iperf3, nanobench, pyperf, Reassure, Swift package-benchmark, kotlinx-benchmark,
-        // PHPBench, Haskell criterion, or Unix `time` output, no Lighthouse result, and no HTTP
-        // load tool.
+        // PHPBench, Haskell criterion, tasty-bench, or Unix `time` output, no Lighthouse result,
+        // and no HTTP load tool.
         Adapter::RustBenchJson
         | Adapter::RustCriterionJson
         | Adapter::RustDivan
@@ -159,6 +159,7 @@ pub(crate) fn v0_parser(adapter: Adapter) -> Option<V0Parser> {
         | Adapter::KotlinKotlinx
         | Adapter::PhpPhpbench
         | Adapter::HaskellCriterion
+        | Adapter::HaskellTastyBench
         | Adapter::WebLighthouse
         | Adapter::ShellTime
         | Adapter::ShellTimeGnu

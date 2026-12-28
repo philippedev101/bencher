@@ -263,6 +263,7 @@ mod test_results_array {
                 Adapter::HaskellCriterion,
                 "haskell/criterion/criterion.json",
             ),
+            (Adapter::HaskellTastyBench, "haskell/tasty_bench/basic.csv"),
             (Adapter::WebLighthouse, "web/lighthouse/perf_only.json"),
             (Adapter::ShellTime, "shell/time/gnu_v.txt"),
         ] {

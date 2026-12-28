@@ -1,0 +1,44 @@
+---
+description: "Acompanhe os resultados do tasty-bench para Haskell na CI com o Bencher"
+command: "cabal bench --benchmark-options='--csv results.csv'"
+setup: |
+  - uses: haskell-actions/setup@v2.13.1
+    with:
+      ghc-version: "9.14.2"
+      cabal-version: "3.18.2.0"
+  - run: cabal update
+file: "results.csv"
+modified: "2026-12-28T15:25:00Z"
+---
+
+Adicione [tasty-bench](https://github.com/Bodigrim/tasty-bench) a uma suíte de benchmarks no arquivo Cabal.
+
+```text title="example.cabal"
+benchmark lists
+  type:             exitcode-stdio-1.0
+  main-is:          Lists.hs
+  hs-source-dirs:   bench
+  build-depends:    base, tasty-bench
+  default-language: Haskell2010
+  ghc-options:      -rtsopts
+```
+
+Meça o tempo necessário para inverter uma lista.
+
+```haskell title="bench/Lists.hs"
+import Test.Tasty.Bench
+
+main :: IO ()
+main = defaultMain [bench "reverse" $ nf reverse [1..1000 :: Int]]
+```
+
+Grave o relatório CSV em `results.csv`.
+
+```sh
+cabal bench --benchmark-options='--csv results.csv'
+```
+
+```text title="results.csv"
+Name,Mean (ps),2*Stdev (ps)
+All.reverse,2421029,837610
+```

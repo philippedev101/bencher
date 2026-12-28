@@ -1,0 +1,7 @@
+Bencher 保留包含分组的完整名称，例如 `All.reverse`。CSV 默认记录 CPU 时间，使用 `--time-mode wall` 时记录实际经过的时间。文件中没有标明使用了哪种时钟。
+
+Bencher 将 `Mean (ps)` 换算为纳秒后记为 `mean`，并将 `2*Stdev (ps)` 除以二后换算为纳秒，记为 `std_dev`。
+
+使用 `+RTS -T` 时，Bencher 还会读取每次迭代分配的平均字节数和垃圾回收器复制的平均字节数。`Peak Memory` 是整个进程的峰值，因此会被忽略。
+
+此适配器仅读取 BMF 版本 1 的结果。

@@ -268,6 +268,8 @@ pub enum CliReportAdapter {
     HttpLocust,
     /// 🟪 Haskell criterion
     HaskellCriterion,
+    /// 🟪 Haskell tasty-bench
+    HaskellTastyBench,
     /// ☕️ Java JMH
     JavaJmh,
     /// 🕸 JavaScript Benchmark

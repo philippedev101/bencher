@@ -1,0 +1,44 @@
+---
+description: "Bencher로 CI에서 Haskell tasty-bench 결과 추적하기"
+command: "cabal bench --benchmark-options='--csv results.csv'"
+setup: |
+  - uses: haskell-actions/setup@v2.13.1
+    with:
+      ghc-version: "9.14.2"
+      cabal-version: "3.18.2.0"
+  - run: cabal update
+file: "results.csv"
+modified: "2026-12-28T15:25:00Z"
+---
+
+Cabal 파일의 벤치마크 모음에 [tasty-bench](https://github.com/Bodigrim/tasty-bench)를 추가합니다.
+
+```text title="example.cabal"
+benchmark lists
+  type:             exitcode-stdio-1.0
+  main-is:          Lists.hs
+  hs-source-dirs:   bench
+  build-depends:    base, tasty-bench
+  default-language: Haskell2010
+  ghc-options:      -rtsopts
+```
+
+리스트를 뒤집는 데 걸리는 시간을 측정합니다.
+
+```haskell title="bench/Lists.hs"
+import Test.Tasty.Bench
+
+main :: IO ()
+main = defaultMain [bench "reverse" $ nf reverse [1..1000 :: Int]]
+```
+
+CSV 보고서를 `results.csv`에 저장합니다.
+
+```sh
+cabal bench --benchmark-options='--csv results.csv'
+```
+
+```text title="results.csv"
+Name,Mean (ps),2*Stdev (ps)
+All.reverse,2421029,837610
+```
